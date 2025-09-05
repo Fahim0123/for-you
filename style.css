@@ -1,0 +1,151 @@
+/* ===== Ultra-Premium Mobile Styles ===== */
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ffe6f0 0%, #ffb3d9 50%, #ff80c4 100%);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* Container */
+#container {
+    margin-top: 60px;
+    padding: 0 20px;
+}
+
+/* ===== Premium Buttons ===== */
+#yesBtn {
+    padding: 16px 32px;
+    font-size: 18px;
+    margin: 15px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff5bb5 0%, #ff1a75 100%);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(255, 26, 117, 0.5), 0 0 10px rgba(255, 26, 117, 0.3) inset;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    transform: translateZ(0);
+}
+
+#yesBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 30px rgba(255, 26, 117, 0.7), 0 0 15px rgba(255, 26, 117, 0.4) inset;
+}
+
+#yesBtn:active {
+    transform: scale(0.98);
+    box-shadow: 0 6px 15px rgba(255, 26, 117, 0.5), 0 0 8px rgba(255, 26, 117, 0.3) inset;
+}
+
+/* ===== No Button ===== */
+#noBtn {
+    padding: 16px 32px;
+    font-size: 18px;
+    margin: 15px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #4d94ff 0%, #1a75ff 100%);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(26, 117, 255, 0.5), 0 0 10px rgba(26, 117, 255, 0.3) inset;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    transform: translateZ(0);
+}
+
+#noBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 30px rgba(26, 117, 255, 0.7), 0 0 15px rgba(26, 117, 255, 0.4) inset;
+}
+
+#noBtn:active {
+    transform: scale(0.98);
+    box-shadow: 0 6px 15px rgba(26, 117, 255, 0.5), 0 0 8px rgba(26, 117, 255, 0.3) inset;
+}
+
+
+/* Heart animation container */
+#heartContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* Heart design */
+.heart {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #ff4d94 0%, #ff1a75 100%);
+    transform: rotate(-45deg);
+    animation: floatUp 2.5s linear forwards;
+    filter: drop-shadow(0 0 5px rgba(255, 26, 117, 0.7));
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #ff4d94 0%, #ff1a75 100%);
+    border-radius: 50%;
+}
+
+.heart::before { top: -15px; left: 0; }
+.heart::after { left: 15px; top: 0; }
+
+/* Heart floating animation */
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(-45deg) scale(0.8); opacity: 0.9; }
+    50% { transform: translateY(-150px) rotate(-30deg) scale(1.1); opacity: 1; }
+    100% { transform: translateY(-350px) rotate(10deg) scale(1); opacity: 0; }
+}
+
+/* Result box */
+#result {
+    display: none;
+    margin-top: 50px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #ff1a75;
+    text-shadow: 0 2px 8px rgba(255, 26, 117, 0.4);
+}
+
+/* ===== Mobile Responsive ===== */
+@media (max-width: 480px) {
+    button {
+        padding: 14px 28px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    #container {
+        margin-top: 40px;
+    }
+
+    .heart {
+        width: 22px;
+        height: 22px;
+    }
+
+    .heart::before,
+    .heart::after {
+        width: 22px;
+        height: 22px;
+    }
+
+    #result {
+        font-size: 20px;
+    }
+}
